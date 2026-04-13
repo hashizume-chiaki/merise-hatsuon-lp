@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新ハツオン - 英語が瞬時に出てくる、その体験を。</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Cormorant+Garant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #C8303A;
+            --gold: #C9A84C;
+            --teal: #3AADA8;
+            --dark: #1C1F1F;
+            --mid: #3D4040;
+            --light: #F4F3EF;
+            --border: #DDDBD5;
+            --text: #181818;
+            --muted: #6B7280;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ─── GRAIN OVERLAY ─── */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            opacity: 0.028;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ─── TYPOGRAPHY ─── */
+        .eyebrow {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .eyebrow--light { color: rgba(255,255,255,0.45); }
+        .eyebrow--gold { color: var(--gold); }
+        .eyebrow--teal { color: var(--teal); }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garant', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .section-heading {
+            font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .section-heading--light { color: #fff; }
+
+        /* ─── LAYOUT ─── */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section { overflow: hidden; }
+
+        /* ─── SCROLL ANIMATIONS ─── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(44px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(-32px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.35s; }
+        .reveal-delay-4 { transition-delay: 0.5s; }
+
+        /* ─── HERO ─── */
+        .hero {
+            background: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative diagonal accent */
+        .hero__bg-line {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .hero__bg-line::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: 15%;
+            width: 1px;
+            height: 130%;
+            background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.2) 30%, rgba(201,168,76,0.2) 70%, transparent);
+            transform: rotate(15deg);
+        }
+
+        .hero__bg-line::after {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: 8%;
+            width: 1px;
+            height: 130%;
+            background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.07) 30%, rgba(201,168,76,0.07) 70%, transparent);
+            transform: rotate(15deg);
+        }
+
+        /* Large ghost letter */
+        .hero__ghost {
+            position: absolute;
+            right: -2%;
+            bottom: -8%;
+            font-family: 'Cormorant Garant', serif;
+            font-size: clamp(200px, 28vw, 380px);
+            font-weight: 700;
+            font-style: italic;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(201,168,76,0.07);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .hero__inner {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero__label {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: var(--gold);
+            border: 1px solid rgba(201,168,76,0.35);
+            padding: 0.5rem 1.2rem;
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+
+        .hero__title {
+            font-family: 'Cormorant Garant', serif;
+            font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        .hero__accent { color: var(--gold); font-style: italic; }
+
+        .hero__body {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.6);
+            max-width: 560px;
+            line-height: 2;
+            margin-bottom: 3rem;
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+        }
+
+        .hero__cta {
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.6rem;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: none;
+            letter-spacing: 0.03em;
+            position: relative;
+        }
+
+        .btn--primary {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .btn--primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0);
+            transition: background 0.3s ease;
+        }
+
+        .btn--primary:hover {
+            background: #a8262f;
+            transform: translateY(-2px);
+        }
+
+        .btn--outline-light {
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #fff;
+            background: transparent;
+        }
+
+        .btn--outline-light:hover {
+            background: rgba(255,255,255,0.07);
+            transform: translateY(-2px);
+        }
+
+        /* ─── SECTION LABEL ─── */
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .section-label::before {
+            content: '';
+            display: inline-block;
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* ─── PROBLEM ─── */
+        .problem {
+            padding: 8rem 2rem;
+            background: var(--light);
+        }
+
+        .problem__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            margin-top: 4rem;
+            border: 1px solid var(--border);
+        }
+
+        .problem__card {
+            background: #FAF9F6;
+            padding: 3rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .problem__card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+            z-index: 1;
+        }
+
+        .problem__card-bg-num {
+            position: absolute;
+            right: -0.5rem;
+            bottom: -1.5rem;
+            font-family: 'Cormorant Garant', serif;
+            font-size: 9rem;
+            font-weight: 700;
+            font-style: italic;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(0,0,0,0.04);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .problem__num {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--red);
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem__card h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .problem__card p {
+            font-size: 0.92rem;
+            color: var(--muted);
+            line-height: 2;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ─── SOLUTION ─── */
+        .solution {
+            padding: 8rem 2rem;
+            background: #fff;
+        }
+
+        .solution__intro {
+            max-width: 640px;
+            margin-bottom: 5rem;
+        }
+
+        .solution__intro p {
+            color: var(--muted);
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+
+        .solution__list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .solution__item {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 3rem;
+            padding: 3.5rem 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+            transition: background 0.3s ease;
+        }
+
+        .solution__item:hover {
+            background: rgba(0,0,0,0.012);
+        }
+
+        .solution__num {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--border);
+            line-height: 1;
+            padding-top: 0.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .solution__item--red .solution__num { color: rgba(200,48,58,0.18); }
+        .solution__item--teal .solution__num { color: rgba(58,173,168,0.2); }
+        .solution__item--gold .solution__num { color: rgba(201,168,76,0.25); }
+
+        .solution__item--red:hover .solution__num { color: rgba(200,48,58,0.3); }
+        .solution__item--teal:hover .solution__num { color: rgba(58,173,168,0.35); }
+        .solution__item--gold:hover .solution__num { color: rgba(201,168,76,0.4); }
+
+        .solution__content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .solution__tag {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            padding: 0.25rem 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .solution__tag--red { background: rgba(200,48,58,0.07); color: var(--red); }
+        .solution__tag--teal { background: rgba(58,173,168,0.07); color: var(--teal); }
+        .solution__tag--gold { background: rgba(201,168,76,0.1); color: #9a7d2e; }
+
+        .solution__content p {
+            color: var(--muted);
+            font-size: 0.97rem;
+            line-height: 2;
+            max-width: 700px;
+        }
+
+        .solution__result {
+            margin-top: 5rem;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            border: 1px solid var(--border);
+            padding: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution__result::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(200,48,58,0.02) 0%, rgba(58,173,168,0.02) 100%);
+        }
+
+        .result__state {
+            text-align: center;
+            position: relative;
+        }
+
+        .result__label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .result__label--before { color: var(--red); }
+        .result__label--after { color: var(--teal); }
+
+        .result__text {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+
+        .result__arrow {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 2.5rem;
+            font-style: italic;
+            color: var(--gold);
+            text-align: center;
+        }
+
+        /* ─── STORY ─── */
+        .story {
+            padding: 8rem 2rem;
+            background: var(--light);
+        }
+
+        .story__timeline {
+            max-width: 800px;
+            margin: 4rem auto 0;
+        }
+
+        .story__step {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 3rem;
+            margin-bottom: 0;
+        }
+
+        .story__step + .story__step {
+            margin-top: 0;
+        }
+
+        .story__meta {
+            text-align: right;
+            padding-top: 0.5rem;
+            position: relative;
+        }
+
+        .story__meta::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            right: -16px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            box-shadow: 0 0 0 3px var(--light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .story__step--red .story__meta::after { background: var(--red); }
+        .story__step--gold .story__meta::after { background: var(--gold); }
+        .story__step--teal .story__meta::after { background: var(--teal); }
+
+        .story__year {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: var(--muted);
+        }
+
+        .story__body {
+            padding-bottom: 4rem;
+            border-left: 1px solid var(--border);
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .story__step:last-child .story__body {
+            border-left-color: transparent;
+        }
+
+        .story__body h3 {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garant', serif;
+        }
+
+        .story__body p {
+            font-size: 0.93rem;
+            color: var(--muted);
+            line-height: 2;
+        }
+
+        .story__quote {
+            margin: 1.5rem 0;
+            border-left: 2px solid var(--gold);
+            padding: 1.5rem 1.5rem;
+            background: #fff;
+        }
+
+        .story__quote p {
+            font-family: 'Cormorant Garant', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--mid);
+            margin-bottom: 0.8rem;
+            line-height: 1.8;
+        }
+
+        .story__quote p:last-child { margin-bottom: 0; }
+
+        /* ─── WHY ─── */
+        .why {
+            padding: 8rem 2rem;
+            background: var(--dark);
+        }
+
+        .why__grid {
+            display: grid;
+            gap: 0;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .why__item {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 3rem;
+            padding: 3.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            align-items: start;
+            transition: background 0.3s ease;
+        }
+
+        .why__item:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .why__num {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            font-style: italic;
+            color: rgba(201,168,76,0.4);
+            letter-spacing: 1px;
+            padding-top: 0.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .why__item:hover .why__num { color: rgba(201,168,76,0.7); }
+
+        .why__content h3 {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .why__content p {
+            font-size: 0.93rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 2;
+            max-width: 700px;
+        }
+
+        .why__content strong { color: rgba(255,255,255,0.82); font-weight: 500; }
+
+        /* ─── FEATURES ─── */
+        .features {
+            padding: 8rem 2rem;
+            background: #fff;
+        }
+
+        .features__layout {
+            margin-top: 4rem;
+        }
+
+        .features__modules {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-bottom: 1px;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 3rem;
+            transition: background 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: #FDFCF9;
+        }
+
+        .feature-card__phase {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card__phase--red { color: var(--red); }
+        .feature-card__phase--teal { color: var(--teal); }
+        .feature-card__phase--gold { color: #9a7d2e; }
+
+        .feature-card h3 {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card__desc {
+            font-size: 0.93rem;
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card__list {
+            list-style: none;
+        }
+
+        .feature-card__list li {
+            font-size: 0.88rem;
+            color: var(--muted);
+            padding: 0.6rem 0;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .feature-card__list li::before {
+            content: '';
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--teal);
+            flex-shrink: 0;
+        }
+
+        .feature-card--base {
+            background: var(--light);
+            border: 1px solid var(--border);
+            margin-top: 1px;
+        }
+
+        .feature-card--base:hover { background: #EFEDE7; }
+
+        .feature-card--base .feature-card__list li::before {
+            background: var(--gold);
+        }
+
+        /* ─── SCENARIOS ─── */
+        .scenarios {
+            padding: 8rem 2rem;
+            background: var(--light);
+        }
+
+        .scenarios__tabs {
+            display: flex;
+            gap: 0;
+            margin-top: 3rem;
+            border: 1px solid var(--border);
+            width: fit-content;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 2rem;
+            background: #fff;
+            border: none;
+            border-right: 1px solid var(--border);
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:last-child { border-right: none; }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        .scenarios__grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        .scenario-card {
+            background: #fff;
+            padding: 2rem;
+            transition: background 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scenario-card:hover {
+            background: var(--dark);
+            transform: scale(1.01);
+            z-index: 1;
+            position: relative;
+        }
+
+        .scenario-card:hover .scenario-card__level,
+        .scenario-card:hover h4,
+        .scenario-card:hover p {
+            color: rgba(255,255,255,0.75);
+        }
+
+        .scenario-card:hover h4 { color: #fff; }
+
+        .scenario-card__level {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--teal);
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .scenario-card h4 {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.6rem;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+
+        .scenario-card p {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.7;
+            transition: color 0.3s ease;
+        }
+
+        /* ─── HOW IT WORKS ─── */
+        .how {
+            padding: 8rem 2rem;
+            background: #fff;
+        }
+
+        .how__week {
+            margin-top: 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .how__day {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            background: #fff;
+            transition: background 0.3s ease;
+        }
+
+        .how__day:hover { background: #FDFCF9; }
+
+        .how__day-label {
+            padding: 2.5rem 2rem;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .how__day-name {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            font-style: italic;
+            letter-spacing: 0;
+        }
+
+        .how__day-name--red { color: var(--red); }
+        .how__day-name--gold { color: var(--gold); }
+        .how__day-name--teal { color: var(--teal); }
+        .how__day-name--dark { color: var(--mid); }
+
+        .how__day-sub {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--muted);
+            letter-spacing: 1px;
+            margin-top: 0.4rem;
+        }
+
+        .how__day-content {
+            padding: 2.5rem 3rem;
+        }
+
+        .how__day-content h4 {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .how__day-content p {
+            font-size: 0.93rem;
+            color: var(--muted);
+            line-height: 2;
+        }
+
+        .how__day-content strong { color: var(--mid); font-weight: 600; }
+
+        .how__mechanism {
+            margin-top: 5rem;
+            background: var(--dark);
+            padding: 4rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .how__mechanism::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);
+        }
+
+        .how__mechanism-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .how__steps {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+            gap: 0;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .how__step {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .how__step-num {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.25);
+            margin-bottom: 0.8rem;
+        }
+
+        .how__step-action {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-style: italic;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .how__step-detail {
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.7;
+        }
+
+        .how__arrow {
+            color: rgba(201,168,76,0.5);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .how__note {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            position: relative;
+        }
+
+        .how__note p {
+            font-size: 0.93rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 2;
+        }
+
+        .how__note strong { color: rgba(255,255,255,0.78); font-weight: 500; }
+
+        /* ─── CTA ─── */
+        .cta-section {
+            padding: 8rem 2rem;
+            background: var(--dark);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 60%, rgba(200,48,58,0.18) 0%, transparent 65%);
+        }
+
+        .cta-section__inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-family: 'Cormorant Garant', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: #fff;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            letter-spacing: -0.01em;
+        }
+
+        .cta-section h2 span {
+            color: var(--gold);
+        }
+
+        .cta-section p {
+            font-size: 0.97rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 3rem;
+        }
+
+        .btn--red {
+            background: var(--red);
+            color: #fff;
+            font-weight: 700;
+            padding: 1.1rem 3rem;
+        }
+
+        .btn--red:hover {
+            background: #a8262f;
+            transform: translateY(-2px);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: #111414;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.25);
+            margin: 0.4rem 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 900px) {
+            .problem__grid { grid-template-columns: 1fr; }
+            .features__modules { grid-template-columns: 1fr; }
+            .scenarios__grid { grid-template-columns: repeat(2, 1fr); }
+            .how__steps {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .how__arrow { display: none; }
+            .result__arrow { font-size: 1.2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .hero__title { font-size: 3rem; }
+            .hero__ghost { display: none; }
+            .solution__item { grid-template-columns: 1fr; gap: 0.5rem; }
+            .solution__num { font-size: 2rem; }
+            .story__step { grid-template-columns: 1fr; }
+            .story__meta { text-align: left; margin-bottom: 1rem; }
+            .story__meta::after { display: none; }
+            .story__body { border-left: none; padding-left: 0; }
+            .why__item { grid-template-columns: 1fr; gap: 0.5rem; }
+            .how__day { grid-template-columns: 1fr; }
+            .how__day-label { border-right: none; border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; }
+            .how__mechanism { padding: 3rem 1.5rem; }
+            .solution__result { grid-template-columns: 1fr; text-align: center; }
+            .result__arrow { transform: rotate(90deg); }
+            .scenarios__grid { grid-template-columns: 1fr 1fr; }
+            .scenarios__tabs { flex-wrap: wrap; }
+        }
+
+        @media (max-width: 480px) {
+            .scenarios__grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero__bg-line"></div>
+        <div class="hero__ghost">H</div>
+        <div class="hero__inner container">
+            <div class="hero__label">MERISE ENGLISH</div>
+            <h1 class="hero__title">
+                英語が<span class="hero__accent">瞬時に出てくる</span><br>
+                その体験を。
+            </h1>
+            <p class="hero__body">
+                知識はあるのに話せない。その壁を、構造的なプロセスで越える。<br>
+                新ハツオンは、ビジネス英語の「最後の1マイル」を提供します。
+            </p>
+            <div class="hero__cta">
+                <a href="#contact" class="btn btn--primary">無料カウンセリングを予約する</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="problem">
+        <div class="container">
+            <div class="section-label eyebrow reveal">Challenge</div>
+            <h2 class="section-heading reveal reveal-delay-1">
+                TOEICのスコアは取れる、<br>文法も分かる。<br>
+                それなのに、なぜ英語が出てこないのか？
+            </h2>
+
+            <div class="problem__grid">
+                <div class="problem__card reveal reveal-delay-1">
+                    <div class="problem__card-bg-num">01</div>
+                    <div class="problem__num">01</div>
+                    <h3>知識はあるのに、<br>実践で使えない</h3>
+                    <p>英文読解や文法理解は一定レベルに達している。メールは書ける。でも、実際の会議・商談の現場では、頭が真っ白になって言葉が出てこない。</p>
+                </div>
+                <div class="problem__card reveal reveal-delay-2">
+                    <div class="problem__card-bg-num">02</div>
+                    <div class="problem__num">02</div>
+                    <h3>実践練習が<br>圧倒的に不足</h3>
+                    <p>「瞬時に文を組み立てて発話する」という練習をしてこなかった。理想とそれに対するアプローチのズレが、英語を苦手に感じさせている最大の要因です。</p>
+                </div>
+                <div class="problem__card reveal reveal-delay-3">
+                    <div class="problem__card-bg-num">03</div>
+                    <div class="problem__num">03</div>
+                    <h3>汎用的な教材では<br>実務で使えない</h3>
+                    <p>一般的な教材は「誰にでも当てはまる例文」が中心。自分の業界・職種に合った表現でないと、学んでも実際の場面で応用しにくい。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="solution">
+        <div class="container">
+            <div class="solution__intro reveal">
+                <div class="section-label eyebrow">Solution</div>
+                <h2 class="section-heading">新ハツオンの答え</h2>
+                <p>3つの問題に、構造的に応える。それが「知っている」から「瞬時に使える」への最短ルートです。</p>
+            </div>
+
+            <div class="solution__list">
+                <div class="solution__item solution__item--red reveal">
+                    <div class="solution__num">01</div>
+                    <div class="solution__content">
+                        <span class="solution__tag solution__tag--red">ハツオンモジュール</span>
+                        <h3>まず、練習効率を上げる土台を構築する</h3>
+                        <p>音素・音声変化・プロソディを体系的に学び、「英語の音」の土台を整えます。発音が安定すると、英語を話すときの認知負荷が大幅に下がり、内容に集中できるようになります。結果、これから行う実践練習の効率が格段に上がります。さらに、自分の体験を教材化する<strong>MSM（My Story Material）</strong>で、「自分が使う英語」で発音練習ができます。</p>
+                    </div>
+                </div>
+                <div class="solution__item solution__item--teal reveal">
+                    <div class="solution__num">02</div>
+                    <div class="solution__content">
+                        <span class="solution__tag solution__tag--teal">RSPモジュール</span>
+                        <h3>実務シーンで実践を積む</h3>
+                        <p>業務引継ぎ、顧客対応、問題解決MTG、企画提案など、実際のビジネスシーンを想定した<strong>30種類以上のシナリオ</strong>でロールプレイを実施。さらに、ロールプレイごとに定義された頻出表現をベースに、あなたの業界・職種・趣味に合わせて作成した<strong>Variation Sentenceを自動生成</strong>。「誰かのための例文」ではなく、「自分が使う英語」で練習できます。</p>
+                    </div>
+                </div>
+                <div class="solution__item solution__item--gold reveal">
+                    <div class="solution__num">03</div>
+                    <div class="solution__content">
+                        <span class="solution__tag solution__tag--gold">週1コーチング</span>
+                        <h3>継続できる仕組みで伴走する</h3>
+                        <p>「やる気任せ」ではなく、<strong>週1回のコーチング</strong>で学習戦略を設計・調整。ネイティブ講師とのロールプレイレッスンは<strong>受け放題</strong>。自習 → レッスン → 振り返りのPDCAサイクルで、着実にレベルアップします。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution__result reveal">
+                <div class="result__state">
+                    <div class="result__label result__label--before">BEFORE</div>
+                    <div class="result__text">頭が真っ白<br>言葉が詰まる</div>
+                </div>
+                <div class="result__arrow">→</div>
+                <div class="result__state">
+                    <div class="result__label result__label--after">AFTER</div>
+                    <div class="result__text">考える前に口から出る<br>瞬時に英語が出てくる</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story -->
+    <section class="story">
+        <div class="container">
+            <div class="section-label eyebrow reveal">Our Story</div>
+            <h2 class="section-heading reveal reveal-delay-1">なぜ新ハツオンが<br>生まれたのか</h2>
+
+            <div class="story__timeline">
+                <!-- Step 1 -->
+                <div class="story__step story__step--red reveal">
+                    <div class="story__meta">
+                        <div class="story__year">2019 – 2024</div>
+                    </div>
+                    <div class="story__body">
+                        <h3>発音特化サービスとして、多くのビジネスパーソンが音の土台を習得</h3>
+                        <p>旧ハツオンは、日本人が苦手とする英語の発音を体系的に学ぶサービスとして誕生。音素・音声変化・プロソディを徹底的にトレーニングし、<strong>多くのビジネスパーソン</strong>が「伝わる発音」を習得。受講生から発音の劇的な改善を実感する声が数多く寄せられました。</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="story__step story__step--gold reveal">
+                    <div class="story__meta">
+                        <div class="story__year">受講生の声</div>
+                    </div>
+                    <div class="story__body">
+                        <h3>「発音はできた。でも、実務では使えない…」</h3>
+                        <div class="story__quote">
+                            <p>「発音は劇的に改善した。でも、実際のMTGや商談になると、言いたいことが瞬時に出てこない」</p>
+                            <p>「音の基礎は身についたけど、ビジネスシーンで実際に使える表現やロールプレイの練習が足りない」</p>
+                            <p>「発音トレーニングの次のステップが欲しい。『話せる』状態まで持っていってほしい」</p>
+                        </div>
+                        <p>多くの受講生から「発音の先」を求める声が寄せられました。発音という土台は整った。<strong>では、どうやって実務で使えるようにするのか？</strong></p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="story__step story__step--teal reveal">
+                    <div class="story__meta">
+                        <div class="story__year">2025</div>
+                    </div>
+                    <div class="story__body">
+                        <h3>発音の先へ。実践カリキュラムを追加し、「不自由なく話せる」状態まで連れて行く</h3>
+                        <p>この声に応えて誕生したのが<strong>新ハツオン</strong>です。実績ある発音モジュールはそのままに、<strong>RSP（Role-play Speaking Practice）モジュール</strong>を追加。30種類以上のビジネスシーンでのロールプレイ、個別最適化された教材、ネイティブ講師との実践レッスン受け放題。発音という「土台」から、実務で使える「実践力」まで。新ハツオンは、英語学習の「最後の1マイル」を提供します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose -->
+    <section class="why">
+        <div class="container">
+            <div class="section-label eyebrow eyebrow--light reveal">Why Choose Us</div>
+            <h2 class="section-heading section-heading--light reveal reveal-delay-1">
+                なぜ新ハツオンが<br>挫折経験者に選ばれるのか
+            </h2>
+
+            <div class="why__grid">
+                <div class="why__item reveal">
+                    <div class="why__num">01</div>
+                    <div class="why__content">
+                        <h3>練習効率を最大化する土台を作る</h3>
+                        <p>実践練習の前に「音の土台」を整える。発音が安定すると、英語を話すときの認知負荷が大幅に下がり、文の組み立てや内容に集中できるようになります。ハツオンモジュールで音素・音声変化・プロソディを体系的に学ぶことで、<strong>これから行う実践練習の効率が格段に上がり</strong>、より早く「使える」状態に到達します。</p>
+                    </div>
+                </div>
+                <div class="why__item reveal">
+                    <div class="why__num">02</div>
+                    <div class="why__content">
+                        <h3>「自分ごと」の教材で練習する</h3>
+                        <p>ハツオンモジュールのMSM（My Story Material）により、「誰かのための例文」ではなく「自分が使う英語」で発音練習ができます。RSPのVariation Sentenceも業界・職種・趣味に合わせて個別最適化。これが継続率と定着率を高めます。</p>
+                    </div>
+                </div>
+                <div class="why__item reveal">
+                    <div class="why__num">03</div>
+                    <div class="why__content">
+                        <h3>「知っている」から「使える」まで、仕組みで連れて行く</h3>
+                        <p>RSPロールプレイは受け放題。週1コーチングで戦略を継続的に調整。「やる気任せ」や「根性論」ではなく、学習者のレベルに合わせた短期ゴール設定と、それを達成するための効率的な教材を提供します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="section-label eyebrow reveal">Features</div>
+            <h2 class="section-heading reveal reveal-delay-1">2段階構造で鍛える</h2>
+
+            <div class="features__layout reveal reveal-delay-2">
+                <div class="features__modules">
+                    <div class="feature-card">
+                        <div class="feature-card__phase feature-card__phase--red">Phase 1 — 1〜2ヶ月目</div>
+                        <h3>ハツオンモジュール</h3>
+                        <p class="feature-card__desc">発音・音声変化・プロソディの体系的理解。発話の「土台（音）」を構築します。</p>
+                        <ul class="feature-card__list">
+                            <li>音素の発声方法</li>
+                            <li>連結・脱落・弱形などの音声変化</li>
+                            <li>リズム・強勢・イントネーション</li>
+                            <li>MSM（自分の体験を教材化）</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card__phase feature-card__phase--teal">Phase 2 — 3ヶ月目〜</div>
+                        <h3>RSPモジュール</h3>
+                        <p class="feature-card__desc">Business / General Englishの2コース、各30種以上のシナリオでロールプレイを実施。</p>
+                        <ul class="feature-card__list">
+                            <li>Lv.1〜8の段階設計</li>
+                            <li>業界・職種・趣味に合わせた個別最適化</li>
+                            <li>ネイティブ講師とのレッスン受け放題</li>
+                            <li>自動生成された自主学習教材</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card feature-card--base">
+                    <div class="feature-card__phase feature-card__phase--gold">全期間 — 両モジュールを支えるベース</div>
+                    <h3>コーチングセッション</h3>
+                    <p class="feature-card__desc">週1回のコーチ面談で学習戦略を設計・調整。発音の細部指導も担当します。</p>
+                    <ul class="feature-card__list">
+                        <li>個人の目標・業務シーンに合わせた戦略設計</li>
+                        <li>日本人に特化した発音指導</li>
+                        <li>PDCAサイクルでの継続的改善</li>
+                        <li>モチベーション維持のサポート</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scenarios -->
+    <section class="scenarios">
+        <div class="container">
+            <div class="section-label eyebrow reveal">Scenarios</div>
+            <h2 class="section-heading reveal reveal-delay-1">実務・実生活で使える30+シナリオ</h2>
+
+            <div class="scenarios__tabs reveal reveal-delay-2">
+                <button class="tab-btn active" data-tab="business">Business English</button>
+                <button class="tab-btn" data-tab="general">General English</button>
+            </div>
+
+            <div class="scenarios__grid reveal reveal-delay-3" id="business-scenarios">
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>業務引継ぎMTG</h4>
+                    <p>担当業務をチームメンバーに引き継ぐ際の説明と質疑応答</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>取引先へ製品紹介</h4>
+                    <p>新製品の特徴と利点をクライアントに説明</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>顧客からの問い合わせ対応</h4>
+                    <p>製品の不具合報告への対応と解決策の提示</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.6</div>
+                    <h4>問題解決MTG</h4>
+                    <p>チーム内の課題を特定し、解決策を議論</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.6</div>
+                    <h4>進捗報告MTG（遅延報告）</h4>
+                    <p>プロジェクトの遅延理由を説明し、リカバリープランを提示</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.7</div>
+                    <h4>クレーム対応</h4>
+                    <p>顧客の不満に誠実に対応し、解決策を提案</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.7</div>
+                    <h4>企画提案MTG</h4>
+                    <p>新規プロジェクトのアイデアを社内で提案し、賛同を得る</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.7</div>
+                    <h4>タスク優先順位決定MTG</h4>
+                    <p>複数タスクの重要度と緊急度を評価し、優先順位を決定</p>
+                </div>
+            </div>
+
+            <div class="scenarios__grid reveal reveal-delay-3" id="general-scenarios" style="display: none;">
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>レストランでの注文</h4>
+                    <p>現地の料理について尋ね、注文する</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>ホテルチェックイン</h4>
+                    <p>チェックイン時のトラブルを解決</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>駅で乗り換えを尋ねる</h4>
+                    <p>複雑な路線の乗り換え方法を確認</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.6</div>
+                    <h4>コンシェルジュへの相談</h4>
+                    <p>ビジネスディナーに適したレストランの予約依頼</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.6</div>
+                    <h4>紛失物を探す</h4>
+                    <p>失くした荷物の特徴を説明し、探してもらう</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.7</div>
+                    <h4>盗難被害の報告</h4>
+                    <p>警察に盗難の状況を詳しく説明</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.7</div>
+                    <h4>句動詞GET</h4>
+                    <p>Getを使った句動詞でパーティーを計画</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.8</div>
+                    <h4>生活習慣の変化を報告</h4>
+                    <p>Turnを使った句動詞で健康的なライフスタイル変化を説明</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how">
+        <div class="container">
+            <div class="section-label eyebrow reveal">How It Works</div>
+            <h2 class="section-heading reveal reveal-delay-1">「知っている」から「使える」まで<br>仕組みで連れて行く</h2>
+            <p style="color: var(--muted); margin-top: 1rem; max-width: 600px; font-size: 0.95rem; line-height: 2;" class="reveal reveal-delay-2">コーチとの作戦会議で選んだロールプレイに合わせて教材が自動生成され、練習した英文がレッスンでそのまま攻略の鍵になる。この「ピタッとはまる」設計が、確実な成長を生み出します。</p>
+
+            <div class="how__week reveal reveal-delay-2">
+                <div class="how__day">
+                    <div class="how__day-label">
+                        <div class="how__day-name how__day-name--red">MON</div>
+                        <div class="how__day-sub">コーチ面談</div>
+                    </div>
+                    <div class="how__day-content">
+                        <h4>作戦会議</h4>
+                        <p>「今週、海外拠点とのMTGがあります」→ コーチと相談し、Lv.6「問題解決MTG」を選択。あなたの業界・職種に合わせてカスタマイズ。</p>
+                    </div>
+                </div>
+                <div class="how__day">
+                    <div class="how__day-label">
+                        <div class="how__day-name how__day-name--gold">TUE – THU</div>
+                        <div class="how__day-sub">自習</div>
+                    </div>
+                    <div class="how__day-content">
+                        <h4>自動生成教材で練習</h4>
+                        <p>選んだロールプレイに合わせて<strong>Key Sentence</strong>と<strong>Variation Sentence</strong>が自動生成される。「Let me explain the issue」など、実際にレッスンで使う英文を繰り返し発話練習。</p>
+                    </div>
+                </div>
+                <div class="how__day">
+                    <div class="how__day-label">
+                        <div class="how__day-name how__day-name--teal">FRI</div>
+                        <div class="how__day-sub">ネイティブレッスン</div>
+                    </div>
+                    <div class="how__day-content">
+                        <h4>ロールプレイ攻略</h4>
+                        <p>ネイティブ講師と「問題解決MTG」のロールプレイを実施。<strong>練習してきた英文がそのまま使える</strong>から、焦らず集中できる。レッスンは受け放題なので、納得いくまで挑戦可能。</p>
+                    </div>
+                </div>
+                <div class="how__day">
+                    <div class="how__day-label">
+                        <div class="how__day-name how__day-name--dark">WEEKEND</div>
+                        <div class="how__day-sub">振り返り</div>
+                    </div>
+                    <div class="how__day-content">
+                        <h4>次の作戦へ</h4>
+                        <p>次回のコーチ面談で、レッスンでの課題を共有。「もう一度同じロールプレイで定着させる？」「次のレベルに進む？」戦略を調整し、次の1週間へ。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="how__mechanism reveal">
+                <div class="how__mechanism-title">無駄のない連動設計</div>
+                <div class="how__steps">
+                    <div class="how__step">
+                        <div class="how__step-num">STEP 01</div>
+                        <div class="how__step-action">選ぶ</div>
+                        <div class="how__step-detail">今の自分に<br>必要なシーン</div>
+                    </div>
+                    <div class="how__arrow">→</div>
+                    <div class="how__step">
+                        <div class="how__step-num">STEP 02</div>
+                        <div class="how__step-action">生成される</div>
+                        <div class="how__step-detail">そのシーン専用の<br>練習教材</div>
+                    </div>
+                    <div class="how__arrow">→</div>
+                    <div class="how__step">
+                        <div class="how__step-num">STEP 03</div>
+                        <div class="how__step-action">練習する</div>
+                        <div class="how__step-detail">実戦で使う<br>英文を繰り返す</div>
+                    </div>
+                    <div class="how__arrow">→</div>
+                    <div class="how__step">
+                        <div class="how__step-num">STEP 04</div>
+                        <div class="how__step-action">使える</div>
+                        <div class="how__step-detail">レッスンで<br>ピタッとはまる</div>
+                    </div>
+                </div>
+                <div class="how__note">
+                    <p><strong>「やる気任せ」や「根性論」ではなく、</strong><br>コーチとの戦略設計 × 自動生成される教材 × 受け放題レッスン<br>この3つが噛み合うことで、無理なく確実にレベルアップします。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contact">
+        <div class="cta-section__inner container">
+            <div class="section-label eyebrow eyebrow--gold reveal" style="justify-content: center;">Get Started</div>
+            <h2 class="reveal reveal-delay-1">今度こそ、<span>話せるようになる。</span></h2>
+            <p class="reveal reveal-delay-2">無料カウンセリングで、あなたの英語学習の課題を診断します。</p>
+            <div class="reveal reveal-delay-3">
+                <a href="#" class="btn btn--red">無料カウンセリングを予約する</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MeRISE Inc. All rights reserved.</p>
+            <p>新ハツオン — 英語が瞬時に出てくる、その体験を。</p>
+        </div>
+    </footer>
+
+    <script>
+        // ─── SCROLL REVEAL ───
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ─── SCENARIO TABS ───
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const businessScenarios = document.getElementById('business-scenarios');
+        const generalScenarios = document.getElementById('general-scenarios');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                if (btn.dataset.tab === 'business') {
+                    businessScenarios.style.display = 'grid';
+                    generalScenarios.style.display = 'none';
+                } else {
+                    businessScenarios.style.display = 'none';
+                    generalScenarios.style.display = 'grid';
+                }
+            });
+        });
+
+        // ─── SMOOTH SCROLL ───
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

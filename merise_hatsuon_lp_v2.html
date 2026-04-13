@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新ハツオン - 英語が瞬時に出てくる、その体験を。</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Cormorant+Garant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #C8303A;
+            --gold: #C9A84C;
+            --teal: #3AADA8;
+            --dark: #1C1F1F;
+            --mid: #3D4040;
+            --light: #F4F3EF;
+            --border: #DDDBD5;
+            --text: #181818;
+            --muted: #6B7280;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ─── GRAIN ─── */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            opacity: 0.028;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ─── TYPOGRAPHY ─── */
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garant', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .eyebrow--gold { color: var(--gold); }
+        .eyebrow--light { color: rgba(255,255,255,0.45); }
+        .eyebrow--teal { color: var(--teal); }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .section-label::before {
+            content: '';
+            display: inline-block;
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .section-heading {
+            font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .section-heading--light { color: #fff; }
+
+        /* ─── LAYOUT ─── */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section { overflow: hidden; }
+
+        /* ─── SCROLL ANIMATIONS ─── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(44px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.22s; }
+        .reveal-delay-3 { transition-delay: 0.35s; }
+        .reveal-delay-4 { transition-delay: 0.5s; }
+
+        /* ─── BUTTONS ─── */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.6rem;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            letter-spacing: 0.03em;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn--primary {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .btn--primary:hover {
+            background: #a8262f;
+            transform: translateY(-2px);
+        }
+
+        .btn--outline {
+            border: 1px solid var(--border);
+            color: var(--dark);
+            background: transparent;
+        }
+
+        .btn--outline:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        .btn--outline-light {
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #fff;
+            background: transparent;
+        }
+
+        .btn--outline-light:hover {
+            background: rgba(255,255,255,0.07);
+            transform: translateY(-2px);
+        }
+
+        .btn--large {
+            padding: 1.2rem 3.5rem;
+            font-size: 1rem;
+        }
+
+        /* ─── ① HERO / ATTENTION ─── */
+        .hero {
+            background: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero__bg-line {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .hero__bg-line::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: 15%;
+            width: 1px;
+            height: 130%;
+            background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.2) 30%, rgba(201,168,76,0.2) 70%, transparent);
+            transform: rotate(15deg);
+        }
+
+        .hero__bg-line::after {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: 8%;
+            width: 1px;
+            height: 130%;
+            background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.07) 30%, rgba(201,168,76,0.07) 70%, transparent);
+            transform: rotate(15deg);
+        }
+
+        .hero__ghost {
+            position: absolute;
+            right: -2%;
+            bottom: -8%;
+            font-family: 'Cormorant Garant', serif;
+            font-size: clamp(200px, 28vw, 380px);
+            font-weight: 700;
+            font-style: italic;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(201,168,76,0.07);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .hero__inner {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero__label {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: var(--gold);
+            border: 1px solid rgba(201,168,76,0.35);
+            padding: 0.5rem 1.2rem;
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+
+        .hero__title {
+            font-family: 'Cormorant Garant', serif;
+            font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        .hero__accent { color: var(--gold); font-style: italic; }
+
+        .hero__subtitle {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 1rem;
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+        }
+
+        .hero__body {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.55);
+            max-width: 560px;
+            line-height: 2;
+            margin-bottom: 3rem;
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+        }
+
+        .hero__cta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+        }
+
+        .hero__cta-note {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            color: rgba(255,255,255,0.35);
+            letter-spacing: 1px;
+        }
+
+        /* ─── ② PROBLEM / INTEREST ─── */
+        .problem {
+            padding: 8rem 2rem;
+            background: var(--light);
+        }
+
+        .problem__lead {
+            max-width: 680px;
+            margin-bottom: 5rem;
+        }
+
+        .problem__lead p {
+            font-size: 1.05rem;
+            color: var(--muted);
+            line-height: 2;
+            margin-top: 1rem;
+        }
+
+        .problem__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .problem__card {
+            background: #FAF9F6;
+            padding: 3rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .problem__card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+            z-index: 1;
+        }
+
+        .problem__card-bg-num {
+            position: absolute;
+            right: -0.5rem;
+            bottom: -1.5rem;
+            font-family: 'Cormorant Garant', serif;
+            font-size: 9rem;
+            font-weight: 700;
+            font-style: italic;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(0,0,0,0.04);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .problem__num {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--red);
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem__card h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .problem__card p {
+            font-size: 0.92rem;
+            color: var(--muted);
+            line-height: 2;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Empathy bridge */
+        .problem__bridge {
+            margin-top: 4rem;
+            padding: 3.5rem;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .problem__bridge-text {
+            flex: 1;
+        }
+
+        .problem__bridge-text p {
+            font-family: 'Cormorant Garant', serif;
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            font-style: italic;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .problem__bridge-text p span { color: var(--gold); }
+
+        .problem__bridge-note {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 2;
+            max-width: 320px;
+        }
+
+        /* ─── ③ SOLUTION / DESIRE ─── */
+        .solution {
+            padding: 8rem 2rem;
+            background: #fff;
+        }
+
+        .solution__intro {
+            max-width: 640px;
+            margin-bottom: 5rem;
+        }
+
+        .solution__intro p {
+            color: var(--muted);
+            margin-top: 1rem;
+            font-size: 1rem;
+            line-height: 2;
+        }
+
+        .solution__list {
+            border-top: 1px solid var(--border);
+        }
+
+        .solution__item {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 3rem;
+            padding: 3.5rem 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+            transition: background 0.3s ease;
+        }
+
+        .solution__item:hover { background: rgba(0,0,0,0.012); }
+
+        .solution__num {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            font-style: italic;
+            line-height: 1;
+            padding-top: 0.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .solution__item--red .solution__num { color: rgba(200,48,58,0.18); }
+        .solution__item--teal .solution__num { color: rgba(58,173,168,0.2); }
+        .solution__item--gold .solution__num { color: rgba(201,168,76,0.25); }
+        .solution__item--red:hover .solution__num { color: rgba(200,48,58,0.3); }
+        .solution__item--teal:hover .solution__num { color: rgba(58,173,168,0.35); }
+        .solution__item--gold:hover .solution__num { color: rgba(201,168,76,0.4); }
+
+        .solution__tag {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            padding: 0.25rem 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .solution__tag--red { background: rgba(200,48,58,0.07); color: var(--red); }
+        .solution__tag--teal { background: rgba(58,173,168,0.07); color: var(--teal); }
+        .solution__tag--gold { background: rgba(201,168,76,0.1); color: #9a7d2e; }
+
+        .solution__content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .solution__content p {
+            color: var(--muted);
+            font-size: 0.97rem;
+            line-height: 2;
+            max-width: 700px;
+        }
+
+        /* Result transformation */
+        .solution__result {
+            margin-top: 5rem;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            border: 1px solid var(--border);
+            padding: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution__result::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(200,48,58,0.02) 0%, rgba(58,173,168,0.02) 100%);
+        }
+
+        .result__state { text-align: center; position: relative; }
+
+        .result__label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .result__label--before { color: var(--red); }
+        .result__label--after  { color: var(--teal); }
+
+        .result__text {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+
+        .result__arrow {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 2.5rem;
+            font-style: italic;
+            color: var(--gold);
+            text-align: center;
+        }
+
+        /* How It Works */
+        .how {
+            padding: 8rem 2rem;
+            background: var(--light);
+        }
+
+        .how__week {
+            margin-top: 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .how__day {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            background: #FAF9F6;
+            transition: background 0.3s ease;
+        }
+
+        .how__day:hover { background: #fff; }
+
+        .how__day-label {
+            padding: 2.5rem 2rem;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .how__day-name {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .how__day-name--red  { color: var(--red); }
+        .how__day-name--gold { color: var(--gold); }
+        .how__day-name--teal { color: var(--teal); }
+        .how__day-name--dark { color: var(--mid); }
+
+        .how__day-sub {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--muted);
+            letter-spacing: 1px;
+            margin-top: 0.4rem;
+        }
+
+        .how__day-content { padding: 2.5rem 3rem; }
+
+        .how__day-content h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .how__day-content p {
+            font-size: 0.93rem;
+            color: var(--muted);
+            line-height: 2;
+        }
+
+        .how__day-content strong { color: var(--mid); font-weight: 600; }
+
+        /* Mechanism */
+        .how__mechanism {
+            margin-top: 5rem;
+            background: var(--dark);
+            padding: 4rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .how__mechanism::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);
+        }
+
+        .how__mechanism-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .how__steps {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .how__step { text-align: center; padding: 2rem 1rem; }
+
+        .how__step-num {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.25);
+            margin-bottom: 0.8rem;
+        }
+
+        .how__step-action {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-style: italic;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .how__step-detail {
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.7;
+        }
+
+        .how__arrow {
+            color: rgba(201,168,76,0.5);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .how__note {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            position: relative;
+        }
+
+        .how__note p {
+            font-size: 0.93rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 2;
+        }
+
+        .how__note strong { color: rgba(255,255,255,0.78); font-weight: 500; }
+
+        /* Scenarios */
+        .scenarios {
+            padding: 8rem 2rem;
+            background: #fff;
+        }
+
+        .scenarios__tabs {
+            display: flex;
+            margin-top: 3rem;
+            border: 1px solid var(--border);
+            width: fit-content;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 2rem;
+            background: #fff;
+            border: none;
+            border-right: 1px solid var(--border);
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:last-child { border-right: none; }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        .scenarios__grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        .scenario-card {
+            background: #fff;
+            padding: 2rem;
+            transition: background 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scenario-card:hover {
+            background: var(--dark);
+            transform: scale(1.01);
+            z-index: 1;
+            position: relative;
+        }
+
+        .scenario-card:hover .scenario-card__level,
+        .scenario-card:hover h4,
+        .scenario-card:hover p { color: rgba(255,255,255,0.7); }
+
+        .scenario-card:hover h4 { color: #fff; }
+
+        .scenario-card__level {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--teal);
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .scenario-card h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.6rem;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+
+        .scenario-card p {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.7;
+            transition: color 0.3s ease;
+        }
+
+        /* ─── Mid CTA (Desire → Action) ─── */
+        .mid-cta {
+            padding: 5rem 2rem;
+            background: var(--red);
+            text-align: center;
+        }
+
+        .mid-cta p {
+            font-family: 'Cormorant Garant', serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-style: italic;
+            color: #fff;
+            margin-bottom: 2rem;
+        }
+
+        .mid-cta p span { color: rgba(255,255,255,0.75); font-size: 0.8em; font-style: normal; font-family: 'Noto Sans JP', sans-serif; display: block; margin-top: 0.5rem; }
+
+        /* ─── ④ TRUST / DESIRE強化 ─── */
+        .story {
+            padding: 8rem 2rem;
+            background: var(--light);
+        }
+
+        .story__timeline {
+            max-width: 800px;
+            margin: 4rem auto 0;
+        }
+
+        .story__step {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 3rem;
+        }
+
+        .story__meta {
+            text-align: right;
+            padding-top: 0.5rem;
+            position: relative;
+        }
+
+        .story__meta::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            right: -16px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            box-shadow: 0 0 0 3px var(--light);
+        }
+
+        .story__step--red  .story__meta::after { background: var(--red); }
+        .story__step--gold .story__meta::after { background: var(--gold); }
+        .story__step--teal .story__meta::after { background: var(--teal); }
+
+        .story__year {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        .story__body {
+            padding-bottom: 4rem;
+            border-left: 1px solid var(--border);
+            padding-left: 3rem;
+        }
+
+        .story__step:last-child .story__body { border-left-color: transparent; }
+
+        .story__body h3 {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .story__body p {
+            font-size: 0.93rem;
+            color: var(--muted);
+            line-height: 2;
+        }
+
+        .story__quote {
+            margin: 1.5rem 0;
+            border-left: 2px solid var(--gold);
+            padding: 1.5rem;
+            background: #fff;
+        }
+
+        .story__quote p {
+            font-family: 'Cormorant Garant', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--mid);
+            margin-bottom: 0.8rem;
+            line-height: 1.8;
+        }
+
+        .story__quote p:last-child { margin-bottom: 0; }
+
+        /* Voices */
+        .voices {
+            padding: 8rem 2rem;
+            background: #fff;
+        }
+
+        .voices__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .voice-card {
+            background: #fff;
+            padding: 2.5rem;
+            transition: background 0.3s ease;
+        }
+
+        .voice-card:hover { background: #FDFCF9; }
+
+        .voice-card__quote {
+            font-family: 'Cormorant Garant', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--dark);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-top: 1.5rem;
+        }
+
+        .voice-card__quote::before {
+            content: '\201C';
+            position: absolute;
+            top: -0.5rem;
+            left: -0.3rem;
+            font-size: 3.5rem;
+            font-family: 'Cormorant Garant', serif;
+            color: var(--gold);
+            opacity: 0.5;
+            line-height: 1;
+        }
+
+        .voice-card__meta {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+        .voice-card__name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .voice-card__detail {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            color: var(--muted);
+        }
+
+        /* Why Choose */
+        .why {
+            padding: 8rem 2rem;
+            background: var(--dark);
+        }
+
+        .why__grid {
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .why__item {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 3rem;
+            padding: 3.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            align-items: start;
+            transition: background 0.3s ease;
+        }
+
+        .why__item:hover { background: rgba(255,255,255,0.02); }
+
+        .why__num {
+            font-family: 'Cormorant Garant', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            font-style: italic;
+            color: rgba(201,168,76,0.4);
+            padding-top: 0.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .why__item:hover .why__num { color: rgba(201,168,76,0.7); }
+
+        .why__content h3 {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .why__content p {
+            font-size: 0.93rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 2;
+            max-width: 700px;
+        }
+
+        .why__content strong { color: rgba(255,255,255,0.82); font-weight: 500; }
+
+        /* ─── ⑤ OFFER / ACTION ─── */
+        .offer {
+            padding: 8rem 2rem;
+            background: #fff;
+        }
+
+        .offer__intro {
+            max-width: 640px;
+            margin-bottom: 4rem;
+        }
+
+        .offer__intro p {
+            color: var(--muted);
+            margin-top: 1rem;
+            font-size: 1rem;
+            line-height: 2;
+        }
+
+        .offer__features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-bottom: 1px;
+        }
+
+        .offer-card {
+            background: #fff;
+            padding: 3rem;
+            transition: background 0.3s ease;
+        }
+
+        .offer-card:hover { background: #FDFCF9; }
+
+        .offer-card__phase {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .offer-card__phase--red  { color: var(--red); }
+        .offer-card__phase--teal { color: var(--teal); }
+        .offer-card__phase--gold { color: #9a7d2e; }
+
+        .offer-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .offer-card__desc {
+            font-size: 0.93rem;
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+
+        .offer-card__list { list-style: none; }
+
+        .offer-card__list li {
+            font-size: 0.88rem;
+            color: var(--muted);
+            padding: 0.6rem 0;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .offer-card__list li::before {
+            content: '';
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--teal);
+            flex-shrink: 0;
+        }
+
+        .offer-card--base {
+            background: var(--light);
+            border: 1px solid var(--border);
+            margin-top: 1px;
+        }
+
+        .offer-card--base:hover { background: #EFEDE7; }
+
+        .offer-card--base .offer-card__list li::before { background: var(--gold); }
+
+        /* CTA card */
+        .offer__cta-box {
+            margin-top: 4rem;
+            background: var(--dark);
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .offer__cta-box h3 {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+
+        .offer__cta-box p {
+            font-size: 0.93rem;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.9;
+        }
+
+        .offer__cta-box p strong { color: rgba(255,255,255,0.8); font-weight: 500; }
+
+        .offer__cta-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .offer__cta-actions .btn { white-space: nowrap; }
+
+        .offer__cta-note {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        /* ─── ⑥ FAQ / ACTION補助 ─── */
+        .faq {
+            padding: 8rem 2rem;
+            background: var(--light);
+        }
+
+        .faq__intro {
+            max-width: 560px;
+            margin-bottom: 4rem;
+        }
+
+        .faq__intro p {
+            color: var(--muted);
+            margin-top: 1rem;
+            font-size: 1rem;
+            line-height: 2;
+        }
+
+        .faq__list {
+            max-width: 800px;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq__item {
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .faq__question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.2s ease;
+        }
+
+        .faq__question:hover { background: rgba(0,0,0,0.015); }
+
+        .faq__question-text {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .faq__icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .faq__icon::before,
+        .faq__icon::after {
+            content: '';
+            position: absolute;
+            background: var(--mid);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .faq__icon { position: relative; }
+
+        .faq__icon::before {
+            width: 10px;
+            height: 1px;
+        }
+
+        .faq__icon::after {
+            width: 1px;
+            height: 10px;
+        }
+
+        .faq__item.open .faq__icon {
+            background: var(--dark);
+        }
+
+        .faq__item.open .faq__icon::before,
+        .faq__item.open .faq__icon::after {
+            background: #fff;
+        }
+
+        .faq__item.open .faq__icon::after {
+            opacity: 0;
+        }
+
+        .faq__answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .faq__answer-inner {
+            padding: 0 0 2rem;
+        }
+
+        .faq__answer-inner p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 2;
+        }
+
+        .faq__item.open .faq__answer {
+            max-height: 400px;
+        }
+
+        /* ─── ⑦ FINAL CTA ─── */
+        .cta-final {
+            padding: 10rem 2rem;
+            background: var(--dark);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-final::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 60%, rgba(200,48,58,0.2) 0%, transparent 65%);
+        }
+
+        .cta-final__inner {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-final__ghost {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -55%);
+            font-family: 'Cormorant Garant', serif;
+            font-size: clamp(200px, 35vw, 480px);
+            font-weight: 700;
+            font-style: italic;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .cta-final h2 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            color: #fff;
+            margin-bottom: 1rem;
+            font-style: italic;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-final h2 span { color: var(--gold); }
+
+        .cta-final__sub {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.55);
+            line-height: 2;
+            margin-bottom: 3rem;
+        }
+
+        .cta-final__actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .cta-final__reassure {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .reassure-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .reassure-item__dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .reassure-item span {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: #111414;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.25);
+            margin: 0.4rem 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 900px) {
+            .problem__grid  { grid-template-columns: 1fr; }
+            .offer__features { grid-template-columns: 1fr; }
+            .voices__grid   { grid-template-columns: 1fr; }
+            .scenarios__grid { grid-template-columns: repeat(2, 1fr); }
+            .offer__cta-box { grid-template-columns: 1fr; }
+            .offer__cta-actions { flex-direction: row; }
+            .how__steps {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .how__arrow { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero__title { font-size: 3rem; }
+            .hero__ghost { display: none; }
+            .hero__cta { flex-direction: column; align-items: flex-start; }
+            .problem__bridge { flex-direction: column; gap: 1.5rem; }
+            .solution__item { grid-template-columns: 1fr; gap: 0.5rem; }
+            .solution__num { font-size: 2rem; }
+            .solution__result { grid-template-columns: 1fr; text-align: center; }
+            .result__arrow { transform: rotate(90deg); }
+            .story__step { grid-template-columns: 1fr; }
+            .story__meta { text-align: left; margin-bottom: 1rem; }
+            .story__meta::after { display: none; }
+            .story__body { border-left: none; padding-left: 0; }
+            .why__item { grid-template-columns: 1fr; gap: 0.5rem; }
+            .how__day { grid-template-columns: 1fr; }
+            .how__day-label { border-right: none; border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; }
+            .how__mechanism { padding: 3rem 1.5rem; }
+            .scenarios__grid { grid-template-columns: 1fr 1fr; }
+            .scenarios__tabs { flex-wrap: wrap; }
+            .offer__cta-box { padding: 2.5rem; }
+            .cta-final__actions { flex-direction: column; }
+        }
+
+        @media (max-width: 480px) {
+            .scenarios__grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ① HERO / ATTENTION -->
+    <section class="hero">
+        <div class="hero__bg-line"></div>
+        <div class="hero__ghost">H</div>
+        <div class="hero__inner container">
+            <div class="hero__label">MERISE ENGLISH</div>
+            <h1 class="hero__title">
+                英語が<span class="hero__accent">瞬時に出てくる</span><br>
+                その体験を。
+            </h1>
+            <p class="hero__subtitle">知識はある。でも、実践では出てこない。</p>
+            <p class="hero__body">
+                発音・表現・実践の3軸を体系的に鍛える新ハツオンで、<br>
+                「知っている英語」を「使える英語」に変える。
+            </p>
+            <div class="hero__cta">
+                <a href="#contact" class="btn btn--primary btn--large">無料カウンセリングを予約する</a>
+                <span class="hero__cta-note">無料 / 約50分 / オンライン</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ② PROBLEM / INTEREST -->
+    <section class="problem">
+        <div class="container">
+            <div class="problem__lead reveal">
+                <div class="section-label eyebrow">こんな悩みはありませんか？</div>
+                <h2 class="section-heading">
+                    TOEICのスコアは取れる、<br>文法も分かる。<br>
+                    それなのに、なぜ英語が出てこないのか？
+                </h2>
+                <p>多くのビジネスパーソンが、英語の「知識」と「実践」の間にある壁にぶつかっています。</p>
+            </div>
+
+            <div class="problem__grid">
+                <div class="problem__card reveal reveal-delay-1">
+                    <div class="problem__card-bg-num">01</div>
+                    <div class="problem__num">01</div>
+                    <h3>知識はあるのに、<br>実践で使えない</h3>
+                    <p>英文読解や文法理解は一定レベルに達している。メールは書ける。でも、実際の会議・商談の現場では、頭が真っ白になって言葉が出てこない。</p>
+                </div>
+                <div class="problem__card reveal reveal-delay-2">
+                    <div class="problem__card-bg-num">02</div>
+                    <div class="problem__num">02</div>
+                    <h3>実践練習が<br>圧倒的に不足</h3>
+                    <p>「瞬時に文を組み立てて発話する」という練習をしてこなかった。理想とそれに対するアプローチのズレが、英語を苦手に感じさせている最大の要因です。</p>
+                </div>
+                <div class="problem__card reveal reveal-delay-3">
+                    <div class="problem__card-bg-num">03</div>
+                    <div class="problem__num">03</div>
+                    <h3>汎用的な教材では<br>実務で使えない</h3>
+                    <p>一般的な教材は「誰にでも当てはまる例文」が中心。自分の業界・職種に合った表現でないと、学んでも実際の場面で応用しにくい。</p>
+                </div>
+            </div>
+
+            <div class="problem__bridge reveal">
+                <div class="problem__bridge-text">
+                    <p>「英語は勉強してきた。<br>でも、なぜか<span>使えない</span>。」<br>その正体は、練習の種類にある。</p>
+                </div>
+                <p class="problem__bridge-note">英語を「読む・聞く」練習と、「瞬時に話す」練習はまったく別物です。新ハツオンは、この「話す」練習を構造的に提供します。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ③ SOLUTION / DESIRE -->
+    <section class="solution">
+        <div class="container">
+            <div class="solution__intro reveal">
+                <div class="section-label eyebrow">解決策</div>
+                <h2 class="section-heading">新ハツオンの答え</h2>
+                <p>3つの問題に、構造的に応える。それが「知っている」から「瞬時に使える」への最短ルートです。</p>
+            </div>
+
+            <div class="solution__list">
+                <div class="solution__item solution__item--red reveal">
+                    <div class="solution__num">01</div>
+                    <div class="solution__content">
+                        <span class="solution__tag solution__tag--red">ハツオンモジュール</span>
+                        <h3>まず、練習効率を上げる土台を構築する</h3>
+                        <p>音素・音声変化・プロソディを体系的に学び、「英語の音」の土台を整えます。発音が安定すると、英語を話すときの認知負荷が大幅に下がり、内容に集中できるようになります。結果、これから行う実践練習の効率が格段に上がります。さらに、自分の体験を教材化する<strong>MSM（My Story Material）</strong>で、「自分が使う英語」で発音練習ができます。</p>
+                    </div>
+                </div>
+                <div class="solution__item solution__item--teal reveal">
+                    <div class="solution__num">02</div>
+                    <div class="solution__content">
+                        <span class="solution__tag solution__tag--teal">RSPモジュール</span>
+                        <h3>実務シーンで実践を積む</h3>
+                        <p>業務引継ぎ、顧客対応、問題解決MTG、企画提案など、実際のビジネスシーンを想定した<strong>30種類以上のシナリオ</strong>でロールプレイを実施。さらに、ロールプレイごとに定義された頻出表現をベースに、あなたの業界・職種・趣味に合わせて作成した<strong>Variation Sentenceを自動生成</strong>。「誰かのための例文」ではなく、「自分が使う英語」で練習できます。</p>
+                    </div>
+                </div>
+                <div class="solution__item solution__item--gold reveal">
+                    <div class="solution__num">03</div>
+                    <div class="solution__content">
+                        <span class="solution__tag solution__tag--gold">週1コーチング</span>
+                        <h3>継続できる仕組みで伴走する</h3>
+                        <p>「やる気任せ」ではなく、<strong>週1回のコーチング</strong>で学習戦略を設計・調整。ネイティブ講師とのロールプレイレッスンは<strong>受け放題</strong>。自習 → レッスン → 振り返りのPDCAサイクルで、着実にレベルアップします。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution__result reveal">
+                <div class="result__state">
+                    <div class="result__label result__label--before">BEFORE</div>
+                    <div class="result__text">頭が真っ白<br>言葉が詰まる</div>
+                </div>
+                <div class="result__arrow">→</div>
+                <div class="result__state">
+                    <div class="result__label result__label--after">AFTER</div>
+                    <div class="result__text">考える前に口から出る<br>瞬時に英語が出てくる</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how">
+        <div class="container">
+            <div class="section-label eyebrow reveal">1週間の学習サイクル</div>
+            <h2 class="section-heading reveal reveal-delay-1">「知っている」から「使える」まで<br>仕組みで連れて行く</h2>
+            <p style="color: var(--muted); margin-top: 1rem; max-width: 600px; font-size: 0.93rem; line-height: 2;" class="reveal reveal-delay-2">コーチとの作戦会議で選んだロールプレイに合わせて教材が自動生成され、練習した英文がレッスンでそのまま攻略の鍵になる。この「ピタッとはまる」設計が、確実な成長を生み出します。</p>
+
+            <div class="how__week reveal reveal-delay-2">
+                <div class="how__day">
+                    <div class="how__day-label">
+                        <div class="how__day-name how__day-name--red">MON</div>
+                        <div class="how__day-sub">コーチ面談</div>
+                    </div>
+                    <div class="how__day-content">
+                        <h4>作戦会議</h4>
+                        <p>「今週、海外拠点とのMTGがあります」→ コーチと相談し、Lv.6「問題解決MTG」を選択。あなたの業界・職種に合わせてカスタマイズ。</p>
+                    </div>
+                </div>
+                <div class="how__day">
+                    <div class="how__day-label">
+                        <div class="how__day-name how__day-name--gold">TUE – THU</div>
+                        <div class="how__day-sub">自習</div>
+                    </div>
+                    <div class="how__day-content">
+                        <h4>自動生成教材で練習</h4>
+                        <p>選んだロールプレイに合わせて<strong>Key Sentence</strong>と<strong>Variation Sentence</strong>が自動生成される。「Let me explain the issue」など、実際にレッスンで使う英文を繰り返し発話練習。</p>
+                    </div>
+                </div>
+                <div class="how__day">
+                    <div class="how__day-label">
+                        <div class="how__day-name how__day-name--teal">FRI</div>
+                        <div class="how__day-sub">ネイティブレッスン</div>
+                    </div>
+                    <div class="how__day-content">
+                        <h4>ロールプレイ攻略</h4>
+                        <p>ネイティブ講師と「問題解決MTG」のロールプレイを実施。<strong>練習してきた英文がそのまま使える</strong>から、焦らず集中できる。レッスンは受け放題なので、納得いくまで挑戦可能。</p>
+                    </div>
+                </div>
+                <div class="how__day">
+                    <div class="how__day-label">
+                        <div class="how__day-name how__day-name--dark">WEEKEND</div>
+                        <div class="how__day-sub">振り返り</div>
+                    </div>
+                    <div class="how__day-content">
+                        <h4>次の作戦へ</h4>
+                        <p>次回のコーチ面談で、レッスンでの課題を共有。「もう一度同じロールプレイで定着させる？」「次のレベルに進む？」戦略を調整し、次の1週間へ。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="how__mechanism reveal">
+                <div class="how__mechanism-title">無駄のない連動設計</div>
+                <div class="how__steps">
+                    <div class="how__step">
+                        <div class="how__step-num">STEP 01</div>
+                        <div class="how__step-action">選ぶ</div>
+                        <div class="how__step-detail">今の自分に<br>必要なシーン</div>
+                    </div>
+                    <div class="how__arrow">→</div>
+                    <div class="how__step">
+                        <div class="how__step-num">STEP 02</div>
+                        <div class="how__step-action">生成される</div>
+                        <div class="how__step-detail">そのシーン専用の<br>練習教材</div>
+                    </div>
+                    <div class="how__arrow">→</div>
+                    <div class="how__step">
+                        <div class="how__step-num">STEP 03</div>
+                        <div class="how__step-action">練習する</div>
+                        <div class="how__step-detail">実戦で使う<br>英文を繰り返す</div>
+                    </div>
+                    <div class="how__arrow">→</div>
+                    <div class="how__step">
+                        <div class="how__step-num">STEP 04</div>
+                        <div class="how__step-action">使える</div>
+                        <div class="how__step-detail">レッスンで<br>ピタッとはまる</div>
+                    </div>
+                </div>
+                <div class="how__note">
+                    <p><strong>「やる気任せ」や「根性論」ではなく、</strong><br>コーチとの戦略設計 × 自動生成される教材 × 受け放題レッスン<br>この3つが噛み合うことで、無理なく確実にレベルアップします。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scenarios -->
+    <section class="scenarios">
+        <div class="container">
+            <div class="section-label eyebrow reveal">対応シナリオ</div>
+            <h2 class="section-heading reveal reveal-delay-1">実務・実生活で使える<br>30+シナリオ</h2>
+
+            <div class="scenarios__tabs reveal reveal-delay-2">
+                <button class="tab-btn active" data-tab="business">Business English</button>
+                <button class="tab-btn" data-tab="general">General English</button>
+            </div>
+
+            <div class="scenarios__grid reveal reveal-delay-3" id="business-scenarios">
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>業務引継ぎMTG</h4>
+                    <p>担当業務をチームメンバーに引き継ぐ際の説明と質疑応答</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>取引先へ製品紹介</h4>
+                    <p>新製品の特徴と利点をクライアントに説明</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>顧客からの問い合わせ対応</h4>
+                    <p>製品の不具合報告への対応と解決策の提示</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.6</div>
+                    <h4>問題解決MTG</h4>
+                    <p>チーム内の課題を特定し、解決策を議論</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.6</div>
+                    <h4>進捗報告MTG（遅延報告）</h4>
+                    <p>プロジェクトの遅延理由を説明し、リカバリープランを提示</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.7</div>
+                    <h4>クレーム対応</h4>
+                    <p>顧客の不満に誠実に対応し、解決策を提案</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.7</div>
+                    <h4>企画提案MTG</h4>
+                    <p>新規プロジェクトのアイデアを社内で提案し、賛同を得る</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.7</div>
+                    <h4>タスク優先順位決定MTG</h4>
+                    <p>複数タスクの重要度と緊急度を評価し、優先順位を決定</p>
+                </div>
+            </div>
+
+            <div class="scenarios__grid reveal reveal-delay-3" id="general-scenarios" style="display: none;">
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>レストランでの注文</h4>
+                    <p>現地の料理について尋ね、注文する</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>ホテルチェックイン</h4>
+                    <p>チェックイン時のトラブルを解決</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.5</div>
+                    <h4>駅で乗り換えを尋ねる</h4>
+                    <p>複雑な路線の乗り換え方法を確認</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.6</div>
+                    <h4>コンシェルジュへの相談</h4>
+                    <p>ビジネスディナーに適したレストランの予約依頼</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.6</div>
+                    <h4>紛失物を探す</h4>
+                    <p>失くした荷物の特徴を説明し、探してもらう</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.7</div>
+                    <h4>盗難被害の報告</h4>
+                    <p>警察に盗難の状況を詳しく説明</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.7</div>
+                    <h4>句動詞GET</h4>
+                    <p>Getを使った句動詞でパーティーを計画</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card__level">LV.8</div>
+                    <h4>生活習慣の変化を報告</h4>
+                    <p>Turnを使った句動詞で健康的なライフスタイル変化を説明</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mid CTA -->
+    <section class="mid-cta">
+        <div class="container">
+            <p class="reveal">
+                まずは、あなたの英語の課題を一緒に整理しませんか。
+                <span>無料カウンセリング（約50分）で、現状と目標を診断します。</span>
+            </p>
+            <a href="#contact" class="btn btn--outline-light reveal reveal-delay-1">無料カウンセリングを予約する</a>
+        </div>
+    </section>
+
+    <!-- ④ TRUST / DESIRE強化 -->
+    <section class="story">
+        <div class="container">
+            <div class="section-label eyebrow reveal">なぜ生まれたのか</div>
+            <h2 class="section-heading reveal reveal-delay-1">新ハツオンが生まれた理由</h2>
+
+            <div class="story__timeline">
+                <div class="story__step story__step--red reveal">
+                    <div class="story__meta">
+                        <div class="story__year">2019 – 2024</div>
+                    </div>
+                    <div class="story__body">
+                        <h3>発音特化サービスとして、多くのビジネスパーソンが音の土台を習得</h3>
+                        <p>旧ハツオンは、日本人が苦手とする英語の発音を体系的に学ぶサービスとして誕生。音素・音声変化・プロソディを徹底的にトレーニングし、<strong>多くのビジネスパーソン</strong>が「伝わる発音」を習得。受講生から発音の劇的な改善を実感する声が数多く寄せられました。</p>
+                    </div>
+                </div>
+                <div class="story__step story__step--gold reveal">
+                    <div class="story__meta">
+                        <div class="story__year">受講生の声</div>
+                    </div>
+                    <div class="story__body">
+                        <h3>「発音はできた。でも、実務では使えない…」</h3>
+                        <div class="story__quote">
+                            <p>「発音は劇的に改善した。でも、実際のMTGや商談になると、言いたいことが瞬時に出てこない」</p>
+                            <p>「音の基礎は身についたけど、ビジネスシーンで実際に使える表現やロールプレイの練習が足りない」</p>
+                            <p>「発音トレーニングの次のステップが欲しい。『話せる』状態まで持っていってほしい」</p>
+                        </div>
+                        <p>多くの受講生から「発音の先」を求める声が寄せられました。発音という土台は整った。<strong>では、どうやって実務で使えるようにするのか？</strong></p>
+                    </div>
+                </div>
+                <div class="story__step story__step--teal reveal">
+                    <div class="story__meta">
+                        <div class="story__year">2025</div>
+                    </div>
+                    <div class="story__body">
+                        <h3>発音の先へ。実践カリキュラムを追加し、「不自由なく話せる」状態まで連れて行く</h3>
+                        <p>この声に応えて誕生したのが<strong>新ハツオン</strong>です。実績ある発音モジュールはそのままに、<strong>RSP（Role-play Speaking Practice）モジュール</strong>を追加。30種類以上のビジネスシーンでのロールプレイ、個別最適化された教材、ネイティブ講師との実践レッスン受け放題。発音という「土台」から、実務で使える「実践力」まで。新ハツオンは、英語学習の「最後の1マイル」を提供します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voices -->
+    <section class="voices">
+        <div class="container">
+            <div class="section-label eyebrow reveal">受講生の声</div>
+            <h2 class="section-heading reveal reveal-delay-1">「使える」を実感した<br>ビジネスパーソンたち</h2>
+
+            <div class="voices__grid">
+                <div class="voice-card reveal reveal-delay-1">
+                    <p class="voice-card__quote">発音が改善されただけでなく、MTGで自分の意見を英語でまとめるスピードが格段に上がった。コーチとの週次セッションで戦略を立てるのが習慣になった。</p>
+                    <div class="voice-card__meta">
+                        <p class="voice-card__name">30代 / 製造業 海外営業</p>
+                        <p class="voice-card__detail">受講期間 3ヶ月</p>
+                    </div>
+                </div>
+                <div class="voice-card reveal reveal-delay-2">
+                    <p class="voice-card__quote">「ロールプレイで練習した表現が、実際の顧客対応でそのまま出てきた」という体験が何度もあった。こんなに実践につながる学習は初めてです。</p>
+                    <div class="voice-card__meta">
+                        <p class="voice-card__name">40代 / IT企業 プロジェクトマネージャー</p>
+                        <p class="voice-card__detail">受講期間 4ヶ月</p>
+                    </div>
+                </div>
+                <div class="voice-card reveal reveal-delay-3">
+                    <p class="voice-card__quote">発音の土台を整えてから実践練習に入る設計が理にかなっていた。頭の中で翻訳する時間が明らかに減り、英語で考える感覚がつかめてきた。</p>
+                    <div class="voice-card__meta">
+                        <p class="voice-card__name">30代 / コンサルティング</p>
+                        <p class="voice-card__detail">受講期間 5ヶ月</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose -->
+    <section class="why">
+        <div class="container">
+            <div class="section-label eyebrow eyebrow--light reveal">選ばれる理由</div>
+            <h2 class="section-heading section-heading--light reveal reveal-delay-1">
+                なぜ新ハツオンが<br>挫折経験者に選ばれるのか
+            </h2>
+
+            <div class="why__grid">
+                <div class="why__item reveal">
+                    <div class="why__num">01</div>
+                    <div class="why__content">
+                        <h3>練習効率を最大化する土台を作る</h3>
+                        <p>実践練習の前に「音の土台」を整える。発音が安定すると、英語を話すときの認知負荷が大幅に下がり、文の組み立てや内容に集中できるようになります。ハツオンモジュールで音素・音声変化・プロソディを体系的に学ぶことで、<strong>これから行う実践練習の効率が格段に上がり</strong>、より早く「使える」状態に到達します。</p>
+                    </div>
+                </div>
+                <div class="why__item reveal">
+                    <div class="why__num">02</div>
+                    <div class="why__content">
+                        <h3>「自分ごと」の教材で練習する</h3>
+                        <p>ハツオンモジュールのMSM（My Story Material）により、「誰かのための例文」ではなく「自分が使う英語」で発音練習ができます。RSPのVariation Sentenceも業界・職種・趣味に合わせて個別最適化。これが継続率と定着率を高めます。</p>
+                    </div>
+                </div>
+                <div class="why__item reveal">
+                    <div class="why__num">03</div>
+                    <div class="why__content">
+                        <h3>「知っている」から「使える」まで、仕組みで連れて行く</h3>
+                        <p>RSPロールプレイは受け放題。週1コーチングで戦略を継続的に調整。「やる気任せ」や「根性論」ではなく、学習者のレベルに合わせた短期ゴール設定と、それを達成するための効率的な教材を提供します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⑤ OFFER / ACTION -->
+    <section class="offer">
+        <div class="container">
+            <div class="offer__intro reveal">
+                <div class="section-label eyebrow">プログラム内容</div>
+                <h2 class="section-heading">2段階構造で<br>話せる英語を鍛える</h2>
+                <p>発音の土台から実践力まで。3つのコンポーネントが連動して、確実な成長を生み出します。</p>
+            </div>
+
+            <div class="reveal reveal-delay-1">
+                <div class="offer__features">
+                    <div class="offer-card">
+                        <div class="offer-card__phase offer-card__phase--red">Phase 1 — 1〜2ヶ月目</div>
+                        <h3>ハツオンモジュール</h3>
+                        <p class="offer-card__desc">発音・音声変化・プロソディの体系的理解。発話の「土台（音）」を構築します。</p>
+                        <ul class="offer-card__list">
+                            <li>音素の発声方法</li>
+                            <li>連結・脱落・弱形などの音声変化</li>
+                            <li>リズム・強勢・イントネーション</li>
+                            <li>MSM（自分の体験を教材化）</li>
+                        </ul>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-card__phase offer-card__phase--teal">Phase 2 — 3ヶ月目〜</div>
+                        <h3>RSPモジュール</h3>
+                        <p class="offer-card__desc">Business / General Englishの2コース、各30種以上のシナリオでロールプレイを実施。</p>
+                        <ul class="offer-card__list">
+                            <li>Lv.1〜8の段階設計</li>
+                            <li>業界・職種・趣味に合わせた個別最適化</li>
+                            <li>ネイティブ講師とのレッスン受け放題</li>
+                            <li>自動生成された自主学習教材</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="offer-card offer-card--base">
+                    <div class="offer-card__phase offer-card__phase--gold">全期間 — 両モジュールを支えるベース</div>
+                    <h3>コーチングセッション</h3>
+                    <p class="offer-card__desc">週1回のコーチ面談で学習戦略を設計・調整。発音の細部指導も担当します。</p>
+                    <ul class="offer-card__list">
+                        <li>個人の目標・業務シーンに合わせた戦略設計</li>
+                        <li>日本人に特化した発音指導</li>
+                        <li>PDCAサイクルでの継続的改善</li>
+                        <li>モチベーション維持のサポート</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="offer__cta-box reveal">
+                <div>
+                    <h3>まず、無料カウンセリングから。</h3>
+                    <p>あなたの英語の現状と目標をヒアリングし、<strong>最適な学習プランをご提案します</strong>。<br>強引な勧誘は一切行いません。まずは気軽にご相談ください。</p>
+                </div>
+                <div class="offer__cta-actions">
+                    <a href="#contact" class="btn btn--primary btn--large">無料カウンセリングを予約する</a>
+                    <p class="offer__cta-note">無料 / 約50分 / オンライン</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⑥ FAQ / ACTION補助 -->
+    <section class="faq">
+        <div class="container">
+            <div class="faq__intro reveal">
+                <div class="section-label eyebrow">よくある質問</div>
+                <h2 class="section-heading">始める前の<br>不安を解消する</h2>
+                <p>受講を検討される方からよくいただく質問をまとめました。</p>
+            </div>
+
+            <div class="faq__list reveal reveal-delay-1">
+                <div class="faq__item">
+                    <button class="faq__question">
+                        <span class="faq__question-text">忙しいビジネスパーソンでも続けられますか？</span>
+                        <span class="faq__icon"></span>
+                    </button>
+                    <div class="faq__answer">
+                        <div class="faq__answer-inner">
+                            <p>はい、続けられるように設計されています。自習は1日15〜20分程度で完結し、週1回のコーチ面談（約50分）と週1〜2回のレッスン（各50分）が基本サイクルです。コーチが毎週の学習量を現実的な範囲に調整するため、無理なく継続できます。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question">
+                        <span class="faq__question-text">英語力はどのくらい必要ですか？</span>
+                        <span class="faq__icon"></span>
+                    </button>
+                    <div class="faq__answer">
+                        <div class="faq__answer-inner">
+                            <p>TOEIC 600点以上、または日常会話レベルの英語力がある方を対象としています。「英語を読む・聞く力はあるが、話すのが苦手」という方に最も効果を発揮します。入会前の無料カウンセリングで、現状レベルの確認と適性判断を行います。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question">
+                        <span class="faq__question-text">どのくらいの期間で効果を実感できますか？</span>
+                        <span class="faq__icon"></span>
+                    </button>
+                    <div class="faq__answer">
+                        <div class="faq__answer-inner">
+                            <p>個人差はありますが、多くの受講生がPhase 1（1〜2ヶ月目）の終盤には発音の変化を実感し、Phase 2（3ヶ月目以降）のロールプレイを進める中で「英語が出てくる」体験を報告しています。コーチが毎週の進捗を確認し、目標達成に向けて戦略を調整します。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question">
+                        <span class="faq__question-text">週1コーチングでは何をするのですか？</span>
+                        <span class="faq__icon"></span>
+                    </button>
+                    <div class="faq__answer">
+                        <div class="faq__answer-inner">
+                            <p>その週の振り返り、翌週の学習シナリオの選定、自習教材の確認、発音の細部指導を行います。「今週、海外拠点とのMTGがある」といった実務の状況に合わせてロールプレイシナリオを選び、教材が自動生成されます。学習の設計・調整をすべてコーチが担うため、あなたは練習に集中できます。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question">
+                        <span class="faq__question-text">レッスンはオンラインで受けられますか？</span>
+                        <span class="faq__icon"></span>
+                    </button>
+                    <div class="faq__answer">
+                        <div class="faq__answer-inner">
+                            <p>はい、コーチング・ネイティブレッスンともにすべてオンラインで完結します。場所を選ばず、自宅やオフィスからご受講いただけます。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question">
+                        <span class="faq__question-text">カウンセリングを受けたら、必ず入会しなければなりませんか？</span>
+                        <span class="faq__icon"></span>
+                    </button>
+                    <div class="faq__answer">
+                        <div class="faq__answer-inner">
+                            <p>いいえ、入会の強制は一切ありません。無料カウンセリングは、あなたの英語の現状と目標を整理し、新ハツオンが合っているかを一緒に確認する場です。カウンセリング後に検討の時間を取っていただくことも歓迎しています。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⑦ FINAL CTA -->
+    <section class="cta-final" id="contact">
+        <div class="cta-final__ghost">話せる</div>
+        <div class="cta-final__inner">
+            <div class="section-label eyebrow eyebrow--gold reveal" style="justify-content: center;">Get Started</div>
+            <h2 class="reveal reveal-delay-1">今度こそ、<span>話せるようになる。</span></h2>
+            <p class="cta-final__sub reveal reveal-delay-2">
+                まず無料カウンセリングで、あなたの英語の課題を診断します。<br>
+                強引な勧誘はしません。まず相談だけでも、ぜひ。
+            </p>
+            <div class="cta-final__actions reveal reveal-delay-3">
+                <a href="#" class="btn btn--primary btn--large">無料カウンセリングを予約する</a>
+            </div>
+            <div class="cta-final__reassure reveal reveal-delay-4">
+                <div class="reassure-item">
+                    <span class="reassure-item__dot"></span>
+                    <span>完全無料</span>
+                </div>
+                <div class="reassure-item">
+                    <span class="reassure-item__dot"></span>
+                    <span>約50分 / オンライン</span>
+                </div>
+                <div class="reassure-item">
+                    <span class="reassure-item__dot"></span>
+                    <span>強引な勧誘なし</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MeRISE Inc. All rights reserved.</p>
+            <p>新ハツオン — 英語が瞬時に出てくる、その体験を。</p>
+        </div>
+    </footer>
+
+    <script>
+        // ─── SCROLL REVEAL ───
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ─── FAQ ACCORDION ───
+        document.querySelectorAll('.faq__question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.faq__item');
+                const isOpen = item.classList.contains('open');
+
+                // Close all
+                document.querySelectorAll('.faq__item.open').forEach(i => i.classList.remove('open'));
+
+                // Open clicked if it was closed
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        // ─── SCENARIO TABS ───
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const businessScenarios = document.getElementById('business-scenarios');
+        const generalScenarios  = document.getElementById('general-scenarios');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                if (btn.dataset.tab === 'business') {
+                    businessScenarios.style.display = 'grid';
+                    generalScenarios.style.display  = 'none';
+                } else {
+                    businessScenarios.style.display = 'none';
+                    generalScenarios.style.display  = 'grid';
+                }
+            });
+        });
+
+        // ─── SMOOTH SCROLL ───
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
